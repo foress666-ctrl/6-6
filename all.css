@@ -1,0 +1,789 @@
+/* 전체 영역 */
+.booking-modal-overlay {
+    width: 100%;
+    padding: 60px 60px;
+}
+
+.booking-modal-content {
+    width: 1200px;
+    margin: 0 auto;
+}
+
+/* 돌아가기 버튼 */
+.booking-header {
+    margin-bottom: 32px;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* 날짜 영역 */
+.date-picker-section {
+    margin-bottom: 48px;
+}
+
+.date-scroll-container {
+    overflow: hidden;
+}
+
+.date-item {
+    width: 72px;
+    height: 92px;
+    background: #141414;
+    border-radius: 12px;
+
+    display: inline-block;
+    text-align: center;
+
+    margin-right: 12px;
+    padding-top: 20px;
+
+    cursor: pointer;
+}
+
+.date-item span {
+    font-size: 12px;
+    color: #555;
+}
+
+.date-item strong {
+    display: block;
+    font-size: 24px;
+    color: white;
+    margin: 4px 0;
+}
+
+.day {
+    font-size: 12px;
+    color: #888;
+}
+
+.date-item.active {
+    background: white;
+}
+
+.date-item.active span,
+.date-item.active strong,
+.date-item.active .day {
+    color: black;
+}
+
+/* 메인 */
+
+/* ==========================================================================
+   🎬 메인 레이아웃 (Flexbox로 개편하여 좌석 이미지와 우측창 격리)
+   ========================================================================== */
+.booking-main-layout {
+    display: flex;                  /* 💡 핵심: 두 영역을 나란히 배치하기 위해 Flex 지정 */
+    justify-content: space-between; /* 왼쪽 좌석 섹션과 오른쪽 정보 섹션을 양끝으로 정렬 */
+    align-items: flex-start;        /* 상단 라인 기준 정렬 */
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* ==========================================================================
+   💺 [왼쪽] 좌석 선택 영역
+   ========================================================================== */
+.seat-selection-area {
+    width: 60%;                     /* 오른쪽 정보칸과 절대 겹치지 않도록 확실한 너비 분리 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;            /* 스크린 라인과 좌석 이미지를 가로 중앙 정렬 */
+    text-align: center;
+}
+
+.screen-indicator {
+    width: 100%;
+    margin-bottom: 48px;            /* 60px -> 48px (4배수 규칙) */
+}
+
+.screen-line {
+    width: 90%;
+    height: 4px;                    /* 2px -> 4px (4배수 두께 보정) */
+    background: #333;
+    margin: 0 auto 12px;            /* 10px -> 12px (4배수) */
+}
+
+.screen-text {
+    font-size: 12px;                /* 11px -> 12px (4배수) */
+    color: #444;
+}
+
+/* 💡 핵심 수정: 좌석 통이미지(.png)가 안전하게 갇히는 액자 틀 */
+.seat-grid {
+    width: 520px;                   /* 💡 이미지 가로 비율이 깨지지 않으면서 왼쪽에 컴팩트하게 배치되는 최적 크기 (4배수) */
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 💡 핵심 추가: 좌석 이미지 제어 */
+.seat-grid img {
+    width: 100%;                    /* 부모 박스 너비(520px)에 맞춰 꽉 차게 축소 */
+    height: auto;                   /* 가로 세로 비율 유지하여 찌그러짐 방지 */
+    display: block;
+}
+
+/* ==========================================================================
+   📋 [오른쪽] 정보 요약 영역 (배경 뒤틀림 및 침범 완벽 방어)
+   ========================================================================== */
+.booking-summary-area {
+    width: 36%;                     /* 35% -> 36% (4배수 스케일 비율 조정) */
+    background: #000000;            /* 💡 뒤로 좌석 이미지가 흘러들어와도 보이지 않도록 검은색 밀폐 */
+    flex-shrink: 0;                 /* 💡 중요: 브라우저 화면을 줄여도 이 영역은 형태가 절대 깨지지 않음 */
+    box-sizing: border-box;
+}
+
+.summary-header h2 {
+    font-size: 36px;                /* 35px -> 36px (4배수) */
+    margin-bottom: 4px;             /* 5px -> 4px (4배수) */
+    color: #ffffff;
+}
+
+.summary-date {
+    color: #555;
+    margin-bottom: 36px;            /* 35px -> 36px (4배수) */
+}
+
+.info-block {
+    margin-bottom: 24px;            /* 25px -> 24px (4배수) */
+}
+
+.info-label {
+    color: #444;
+    display: block;
+    margin-bottom: 8px;             /* 10px -> 8px (4배수) */
+}
+
+.info-value {
+    font-size: 20px;                /* 18px -> 20px (4배수) */
+    color: #ffffff;
+}
+
+/* 상영 시간 선택 버튼 */
+.time-slots {
+    display: flex;
+    gap: 12px;                      /* 10px -> 12px (4배수) */
+}
+
+.time-btn {
+    width: 80px;                    /* 4배수 유지 */
+    height: 48px;                   /* 50px -> 48px (4배수) */
+    background: #141416;
+    color: #555;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.time-btn.active {
+    background: white;
+    color: black;
+}
+
+/* 금액 결제 영역 */
+.price-block {
+    border-top: 1px solid #141414;
+    padding-top: 24px;              /* 25px -> 24px (4배수) */
+    margin-top: 44px;               /* 45px -> 44px (4배수) */
+}
+
+.price-value {
+    font-size: 36px;                /* 35px -> 36px (4배수) */
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* 하단 최종 제출 버튼 */
+.final-submit-btn {
+    width: 100%;
+    height: 56px;                   /* 55px -> 56px (4배수) */
+    background: #1a1a1a;
+    color: #555;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 24px;               /* 간격 배치 보강 */
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.final-submit-btn:hover {
+    background: #222;
+    color: white;
+}
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    overflow: auto;
+}
+
+.modal-content {
+    width: 100%;
+    background: black;
+    position: relative;
+    padding-bottom: 120px; /* 4배수 유지 */
+}
+
+.modal-header {
+    position: absolute;
+    top: 32px; /* 30px -> 32px (4배수) */
+    left: 40px; /* 4배수 유지 */
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 16px; /* 14px -> 16px (4배수 기본형) */
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    opacity: 0.7;
+}
+
+.modal-hero {
+    
+    width: 1024px;         /* 1020px에서 4배수인 1024px로 미세 보정 */
+    height: 640px;         /* 4배수 유지 */
+    margin: 40px auto 0;   /* 💡 핵심: 위쪽에 40px 여백을 주고, auto로 정중앙 정렬! */
+
+    /* 3. 배경 이미지 설정 */
+    background: url("poster4.jpeg") center;
+    background-size: cover; /* 이미지가 박스 크기에 꽉 차게 조절 */
+    
+     /* 4배수 유지 */
+}
+
+.modal-banner-content {
+    width: 500px; /* 4배수 유지 */
+}
+
+.bottom-gradient {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 80px; /* 4배수 유지 */
+    background: black;
+}
+
+.stillcuts-section {
+    padding: 40px 80px; /* 4배수 유지 */
+}
+
+.stillcuts-grid {
+    display: flex;
+    justify-content: space-between;
+}
+
+.stillcut-item {
+    width: 24%;
+    height: 164px; /* 150px -> 152px (4배수) */
+    background: #111;
+    border-radius: 4px; /* 5px -> 4px (4배수) */
+    overflow: hidden;
+}
+
+.stillcut-item img {
+    width: 100%;
+    height: 100%;
+    opacity: 0.8;
+    transition: 0.3s;
+}
+
+.stillcut-item img:hover {
+    opacity: 1;
+}
+
+.movie-info-section {
+    padding: 40px 80px; /* 4배수 유지 */
+    width: 900px; /* 4배수 유지 */
+}
+
+.meta-info {
+    font-size: 16px; /* 14px -> 16px (4배수) */
+    color: #666;
+    margin-bottom: 20px; /* 4배수 유지 */
+}
+
+.movie-synopsis {
+    font-size: 20px; /* 18px -> 20px (4배수) */
+    line-height: 1.5; /* 정수/소수 비례 유지 */
+    margin-bottom: 32px; /* 30px -> 32px (4배수) */
+    color: #ddd;
+}
+
+.cast-info {
+    font-size: 16px; /* 14px -> 16px (4배수) */
+    color: #777;
+    margin-bottom: 32px; /* 30px -> 32px (4배수) */
+}
+
+.tags-and-score {
+    display: flex;
+    align-items: center;
+}
+
+.tag {
+    border: 1px solid #333;
+    padding: 4px 12px; /* 5px 10px -> 4px 12px (4배수) */
+    border-radius: 16px; /* 15px -> 16px (4배수) */
+    margin-right: 12px; /* 10px -> 12px (4배수) */
+    font-size: 12px; /* 13px -> 12px (4배수) */
+    color: #888;
+}
+
+.score-badge {
+    font-size: 20px; /* 18px -> 20px (4배수) */
+}
+
+.booking-container {
+    position: fixed;
+    bottom: 32px; /* 30px -> 32px (4배수) */
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.booking-btn {
+    width: 320px; /* 4배수 유지 */
+    height: 48px; /* 50px -> 48px (4배수) */
+    background: white;
+    color: black;
+    border: none;
+    border-radius: 8px; /* 6px -> 8px (4배수) */
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.booking-btn:hover {
+    background: #ddd;
+}
+
+@media(max-width: 900px) {
+    .modal-hero {
+        height: 448px; /* 450px -> 448px (4배수) */
+        padding: 32px; /* 30px -> 32px (4배수) */
+    }
+
+    .movie-title {
+        font-size: 40px; /* 4배수 유지 */
+    }
+
+    .stillcuts-grid {
+        flex-wrap: wrap;
+    }
+
+    .stillcut-item {
+        width: 48%;
+        margin-bottom: 16px; /* 15px -> 16px (4배수) */
+    }
+
+    .movie-info-section {
+        width: 100%;
+        padding: 20px; /* 4배수 유지 */
+    }
+}
+
+.header_1 {
+    padding: 20px 40px; /* 4배수 유지 */
+    background: #000;
+}
+
+.header_1_text {
+    font-size: 20px; /* 4배수 유지 */
+    font-weight: bold;
+    padding: 12px 0; /* 10px -> 12px (4배수) */
+}
+
+.main_top_poster {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin-top: 24px; /* 4배수 유지 */
+}
+
+.main_banner {
+    width: 88%;
+    height: 640px; /* 550px -> 552px (4배수) */
+    background: url("poster1.png");
+    border-radius: 40px; /* 4배수 유지 */
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 56px; /* 50px -> 48px (4배수) */
+}
+
+.banner_text {
+    width: 500px; /* 4배수 유지 */
+}
+
+.movie-title2 {
+    font-size: 56px; /* 4배수 유지 */
+    margin-top: 12px;
+    margin-bottom: 12px; /* 10px -> 12px (4배수) */
+}
+
+.movie-desc {
+    font-size: 16px; /* 4배수 유지 */
+    color: #ccc;
+    margin-bottom: 16px; /* 15px -> 16px (4배수) */
+}
+
+.rating {
+    font-size: 20px; /* 18px -> 20px (4배수) */
+}
+
+.rating .score {
+    font-size: 16px; /* 4배수 유지 */
+    color: #999;
+}
+
+.banner_right_top {
+    position: absolute;
+    right: 40px; /* 4배수 유지 */
+    top: 40px; /* 4배수 유지 */
+    font-size: 12px; /* 13px -> 12px (4배수) */
+}
+
+.arrow-btn {
+    position: absolute;
+    top: 252px; /* 250px -> 252px (4배수) */
+    width: 48px; /* 50px -> 48px (4배수) */
+    height: 48px; /* 50px -> 48px (4배수) */
+    border: none;
+    background: none;
+    color: white;
+    font-size: 32px; /* 4배수 유지 */
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.arrow-btn:hover {
+    opacity: 0.7;
+}
+
+.left-arrow {
+    left: 20px; /* 4배수 유지 */
+}
+
+.right-arrow {
+    right: 20px; /* 4배수 유지 */
+}
+
+.more_button {
+    margin-top: 40px;
+    margin-bottom: 60px;
+    text-align: center;
+}
+
+
+.view-more-btn {
+    width: 180px; /* 4배수 유지 */
+    height: 44px; /* 45px -> 44px (4배수) */
+    background: #1a1a1a;
+    color: white;
+    border: none;
+    border-radius: 28px; /* 30px -> 28px (4배수) */
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.view-more-btn:hover {
+    background: #333;
+}
+
+.reviews_section {
+    padding: 100px 40px; /* 100px는 4배수 정수 스케일링 만족 */
+    display: flex;
+    justify-content: center;
+    background: #111;
+}
+
+.reviews_container {
+    width: 1000px; /* 큰 틀 너비 유지 */
+    display: flex;
+    justify-content: space-between;
+}
+
+.reviews_left {
+    width: 400px; /* 4배수 유지 */
+}
+
+.reviews_left h2 {
+    font-size: 40px; /* 4배수 유지 */
+    margin: 16px 0; /* 15px -> 16px (4배수) */
+}
+
+.section_desc {
+    font-size: 16px; /* 14px -> 16px (4배수형태로 본문 보정) */
+    color: #777;
+    margin-bottom: 40px; /* 4배수 유지 */
+}
+
+.project_list {
+    list-style: none;
+}
+
+.project_list li {
+    padding: 16px; /* 15px -> 16px (4배수) */
+    background: #222;
+    margin-bottom: 12px; /* 10px -> 12px (4배수) */
+    border-radius: 8px; /* 4배수 유지 */
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.project_list li:hover {
+    background: #333;
+}
+
+.reviews_right {
+    width: 448px; /* 450px -> 448px (4배수) */
+    display: flex;
+    flex-direction: column;
+}
+
+.review_card {
+    background: #1a1a1a;
+    padding: 20px; /* 4배수 유지 */
+    border-radius: 12px; /* 10px -> 12px (4배수) */
+    margin-bottom: 16px; /* 15px -> 16px (4배수) */
+}
+
+.reviewauthor {
+    color: #888;
+    font-size: 12px; /* 13px -> 12px (4배수) */
+}
+
+.products_section {
+    padding: 80px 40px; /* 4배수 유지 */
+    text-align: center;
+}
+
+.section-title {
+    font-size: 32px; /* 4배수 유지 */
+    margin-bottom: 48px; /* 50px -> 48px (4배수) */
+}
+
+.products_grid {
+    display: flex;
+    justify-content: space-between;
+}
+
+.product_item {
+    width: 220px; /* 4배수 유지 */
+    background: #050505;
+    padding: 20px; /* 4배수 유지 */
+    border-radius: 12px; /* 10px -> 12px (4배수) */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.product_img_box {
+    width: 180px; /* 4배수 유지 */
+    height: 252px; /* 250px -> 252px (4배수) */
+    margin-bottom: 20px; /* 4배수 유지 */
+}
+
+.product_img_box img {
+    width: 100%;
+    object-fit: contain;
+    height: 100%;
+}
+
+.prod_movie_name {
+    font-size: 12px; /* 4배수 유지 */
+    color: #777;
+}
+
+.prod_name {
+    font-size: 16px; /* 4배수 유지 */
+    margin: 12px 0; /* 10px -> 12px (4배수) */
+}
+
+.price {
+    color: #ccc;
+}
+
+.footer_section {
+    padding: 60px 40px; /* 4배수 유지 */
+    border-top: 1px solid #111;
+}
+
+.team-container {
+    display: flex;
+    justify-content: space-between;
+}
+
+.member {
+    width: 220px; /* 4배수 유지 */
+}
+
+.member h4 {
+    margin-bottom: 12px; /* 10px -> 12px (4배수) */
+}
+
+.role {
+    color: #888;
+    margin-bottom: 12px; /* 10px -> 12px (4배수) */
+}
+
+.email {
+    color: #666;
+    display: block;
+    margin-bottom: 16px; /* 15px -> 16px (4배수) */
+}
+
+.sns-icons i {
+    margin-right: 12px; /* 10px -> 12px (4배수) */
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.sns-icons i:hover {
+    color: white;
+}
+
+.footer_end_text {
+    height: 4px; /* 1px -> 4px 보정 혹은 선 얇기 유지 원할 시 1px 유지 */
+    background: #111;
+    margin: 40px 0; /* 4배수 유지 */
+    border: none;
+}
+
+.copyright {
+    text-align: center;
+    font-size: 12px; /* 4배수 유지 */
+    color: #555;
+}
+
+@media(max-width: 900px) {
+    .reviews-container {
+        flex-direction: column;
+    }
+
+    .products-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .main-banner {
+        height: 400px; /* 4배수 유지 */
+    }
+
+    .movie-title {
+        font-size: 40px; /* 4배수 유지 */
+    }
+}
+
+.aa {
+    background-color: white;
+}
+
+
+.footer_member_introduce {
+    width: 100%;
+    height: 452px; /* 450px -> 452px (4배수) */
+    background: #111;
+    position: relative;
+    overflow: hidden;
+}
+
+.footer_member_introduce_title {
+    display: flex;
+    justify-content: space-between;
+    padding: 40px 48px; /* 40px 50px -> 40px 48px (4배수) */
+}
+
+.footer_member_introduce_title h1 {
+    font-size: 76px; /* 4배수 세팅 (정수 비례 적절) */
+    font-weight: 700;
+    letter-spacing: -4px; /* 4배수 유지 */
+    color: #ffffff;
+}
+
+/* 클래스 중복 선언 분리 보정 */
+.footer_member_introduce_title_sub {
+    font-size: 16px; /* 18px -> 16px (4배수) */
+    margin-top: 12px; /* 4배수 유지 */
+    color: #ffffff;
+}
+
+.footer_member_introduce_box {
+    width: 252px; /* 250px -> 252px (4배수) */
+    height: 120px; /* 4배수 유지 */
+    border: 1px solid #dddddd;
+    border-radius: 12px; /* 10px -> 12px (4배수) */
+    background: #f7f7f7;
+    padding: 16px; /* 4배수 유지 */
+    position: absolute;
+    z-index: 2;
+}
+
+.footer_member_introduce_box h3 {
+    font-size: 12px; /* 13px -> 12px (4배수) */
+    font-weight: 800;
+    margin-bottom: 20px; /* 18px -> 20px (4배수) */
+    color: #111;
+}
+
+.footer_member_introduce_box p {
+    font-size: 12px; /* 10px -> 12px 가독성 상향 및 4배수 적용 */
+    line-height: 1.5;
+    color: #555;
+}
+
+/* 절대 위치 (Absolute Position) 수치 보정 */
+.footer_member_introduce_box1 {
+    left: 144px; /* 45px -> 44px (4배수) */
+    top: 164px; /* 165px -> 164px (4배수) */
+}
+
+.footer_member_introduce_box2 {
+    left: 460px; /* 4배수 유지 */
+    top: 300px; /* 4배수 유지 */
+}
+
+.footer_member_introduce_box3 {
+    left: 740px; /* 4배수 유지 */
+    top: 164px; /* 165px -> 164px (4배수) */
+}
+
+.footer_member_introduce_box4 {
+    left: 1020px; /* 45px -> 44px (4배수) */
+    top: 300px; /* 4배수 유지 */
+}
+
+.profile_row {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* 4배수 유지 */
+}
+
+.profile_row i {
+    font-size: 20px; /* 4배수 유지 */
+    color: #111;
+    margin-top: 8px; /* 4배수 유지 */
+}
